@@ -278,9 +278,16 @@ namespace OnlineMarketplace.Controllers
                     }
 
 
+                    var productCounts = productsIds.GroupBy(id => id).ToDictionary(g => g.Key, g => g.Count());
+
                     foreach (var product in products)
                     {
-                        product.InStock--;
+                        int quantityOrdered = productCounts[product.Id];
+
+                        if (product.InStock < quantityOrdered)
+                            return BadRequest($"Product {product.Name} doesn't have enough stock (Requested: {quantityOrdered})");
+
+                        product.InStock -= quantityOrdered;
 
                         if (product.InStock == 0) product.IsAvailable = false;
                     }
