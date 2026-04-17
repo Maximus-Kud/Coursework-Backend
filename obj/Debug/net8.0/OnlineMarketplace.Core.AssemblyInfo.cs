@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OnlineMarketplace.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a7df0de816035be7aebfb310901fb405ca99b506")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32cd5615dfb25a252aa43cce00b3abec931bb542")]
 [assembly: System.Reflection.AssemblyProductAttribute("OnlineMarketplace.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OnlineMarketplace.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

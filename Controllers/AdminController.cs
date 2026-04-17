@@ -54,6 +54,10 @@ namespace OnlineMarketplace.Controllers
         {
             if (!ModelState.IsValid) return BadRequest("Invalid input");
 
+            if (createProductData.Price < 0) return BadRequest("Price cannot be negative");
+
+            if (createProductData.InStock < 0) return BadRequest("Stock cannot be negative");
+
             var product = new Product
             {
                 Name = createProductData.Name,
@@ -91,6 +95,9 @@ namespace OnlineMarketplace.Controllers
         {
             var product = await _context.Products.FindAsync(id);
             if (product == null) return NotFound("Product was not found");
+
+            if (updateProductData.Price.HasValue && updateProductData.Price.Value < 0) return BadRequest("Price cannot be negative");
+
 
             bool noNameChange = updateProductData.Name == null || updateProductData.Name == product.Name;
 
@@ -240,12 +247,12 @@ namespace OnlineMarketplace.Controllers
                 var order = await _context.OrderedProducts.FindAsync(changeOrderStatusData.OrderId);
 
                 if (order == null) return NotFound($"Order ID: {changeOrderStatusData.OrderId} was not found");
-                if (order.Status.ToLower() == Statuses.Purchased.ToLower()) return BadRequest("Order was already purchased");
-                if (order.Status.ToLower() == Statuses.Cancelled.ToLower()) return BadRequest("Cancelled order cannot be changed");
-                if (order.Status.ToLower() == changeOrderStatusData.Status.ToLower()) return BadRequest($"Order ID: {order.Id} already had this status: {order.Status}");
+                if (string.Equals(order.Status, Statuses.Purchased, StringComparison.OrdinalIgnoreCase)) return BadRequest("Order was already purchased");
+                if (string.Equals(order.Status, Statuses.Cancelled, StringComparison.OrdinalIgnoreCase)) return BadRequest("Cancelled order cannot be changed");
+                if (string.Equals(order.Status, changeOrderStatusData.Status, StringComparison.OrdinalIgnoreCase)) return BadRequest($"Order ID: {order.Id} already had this status: {order.Status}");
 
 
-                if (changeOrderStatusData.Status.ToLower() == Statuses.Purchased.ToLower())
+                if (string.Equals(changeOrderStatusData.Status, Statuses.Purchased, StringComparison.OrdinalIgnoreCase))
                 {
                     var user = await _context.Users.FindAsync(order.UserId);
                     if (user == null) return NotFound($"User of the order {order.Id} was not found");
